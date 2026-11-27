@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --rv-bg: #FAF8F4;
+    --rv-surface: #FFFFFF;
+    --rv-surface-muted: #F2EFE9;
+    --rv-border: #E5E0D8;
+    --rv-ink: #1C1917;
+    --rv-ink-muted: #57534E;
+    --rv-accent: #B45309;
+    --rv-signal: #15803D;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --rv-bg: #121110;
+    --rv-surface: #1C1A18;
+    --rv-surface-muted: #24211E;
+    --rv-border: #2E2A26;
+    --rv-ink: #F5F2EB;
+    --rv-ink-muted: #A8A29E;
+    --rv-accent: #F59E0B;
+    --rv-signal: #34D399;
+  }
+
+  html,
+  body {
+    background-color: var(--rv-bg);
+    color: var(--rv-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Highlight.js minimal theme tokens adapted cleanly to light/dark */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-title,
+.hljs-section {
+  color: #b45309;
+  font-weight: 600;
+}
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-title,
+.dark .hljs-section {
+  color: #f59e0b;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-symbol {
+  color: #15803d;
+}
+.dark .hljs-string,
+.dark .hljs-attr,
+.dark .hljs-symbol {
+  color: #34d399;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #78716c;
+  font-style: italic;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-type {
+  color: #0369a1;
+}
+.dark .hljs-number,
+.dark .hljs-literal,
+.dark .hljs-type {
+  color: #38bdf8;
+}
+
+/* React Flow warm editorial overrides */
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+.dark .react-flow__controls button {
+  background-color: #1c1a18;
+  border-color: #2e2a26;
+  color: #f5f2eb;
+  fill: #f5f2eb;
+}
+.dark .react-flow__minimap {
+  background-color: #1c1a18;
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+}
